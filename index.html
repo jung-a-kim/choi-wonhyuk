@@ -728,15 +728,14 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
-      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      const photoIntroEl = document.querySelector(".photo-intro");
-      if (photoIntroEl) {
-        const targetY = photoIntroEl.offsetTop + photoIntroEl.offsetHeight;
-        if (window.scrollY > targetY) {
-          window.scrollTo({ top: targetY, behavior: "instant" });
-        } else if (window.scrollY < targetY) {
-          window.scrollTo({ top: targetY, behavior: "smooth" });
-        }
+      const panelEl = document.getElementById("tab-" + btn.dataset.tab);
+      panelEl.classList.add("active");
+      // 스티키 헤더 + 탭 높이만큼 띄워 섹션 상단이 가려지지 않게 정렬
+      const tabsEl = document.querySelector(".tabs");
+      const stickH = (heroEl ? heroEl.offsetHeight : 0) + (tabsEl ? tabsEl.offsetHeight : 0);
+      const targetY = Math.max(0, panelEl.offsetTop - stickH);
+      if (Math.abs(window.scrollY - targetY) > 2) {
+        window.scrollTo({ top: targetY, behavior: window.scrollY > targetY ? "instant" : "smooth" });
       }
     });
   });
