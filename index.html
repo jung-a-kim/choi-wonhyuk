@@ -39,6 +39,62 @@
     padding-bottom: calc(36px + env(safe-area-inset-bottom));
   }
 
+  /* Photo Intro Gallery */
+  .photo-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 0 14px;
+  }
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #8c091e;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: auto;
+    max-height: 88vh;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+  .photo-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 48px 20px 18px;
+    background: linear-gradient(to top, rgba(140, 9, 30, 0.92) 0%, rgba(140, 9, 30, 0.45) 55%, transparent 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .photo-overlay-title {
+    font-family: 'Black Han Sans', 'Do Hyeon', sans-serif;
+    font-size: 30px;
+    line-height: 1.05;
+  }
+  .photo-overlay-sub {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 4px;
+  }
+  .scroll-cue {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+  }
+
   /* Hero */
   .hero {
     position: relative;
@@ -493,6 +549,23 @@
 </head>
 <body>
 <div class="wrap">
+  <section class="photo-intro" aria-label="최원혁 선수 사진">
+    <div class="photo-frame">
+      <img src="images/1.jpg" alt="최원혁 선수 클로즈업">
+      <div class="photo-overlay">
+        <div>
+          <div class="photo-overlay-sub">SEOUL SK KNIGHTS · NO.03</div>
+          <div class="photo-overlay-title">최원혁</div>
+        </div>
+        <div class="scroll-cue">↓ 아래로 스크롤</div>
+      </div>
+    </div>
+    <div class="photo-frame"><img src="images/2.jpg" alt="최원혁 선수 세리머니"></div>
+    <div class="photo-frame"><img src="images/3.jpg" alt="최원혁 선수 레이업"></div>
+    <div class="photo-frame"><img src="images/4.jpg" alt="최원혁 선수 일상"></div>
+    <div class="photo-frame"><img src="images/5.jpg" alt="최원혁 선수 점프 슛"></div>
+  </section>
+
   <header class="hero">
     <div class="hero-top">
       <div>
@@ -641,6 +714,11 @@
   ];
 
   const DEFAULT_MEDIA = [
+    { id: "p1", kind: "photo", title: "코트 위 최원혁 #3", date: "SK 나이츠", img: "images/1.jpg", note: "화이트 어웨이 유니폼" },
+    { id: "p2", kind: "photo", title: "뜨거운 포효 세리머니", date: "SK 나이츠", img: "images/2.jpg", note: "Save the Earth 스페셜 유니폼" },
+    { id: "p3", kind: "photo", title: "골밑 레이업 돌파", date: "SK 나이츠", img: "images/3.jpg", note: "집중력 돋보이는 슈팅 순간" },
+    { id: "p4", kind: "photo", title: "놀이공원 머리띠 반전 매력", date: "비시즌 일상", img: "images/4.jpg", note: "선글라스 + 여우 귀" },
+    { id: "p5", kind: "photo", title: "높이 뛰어오른 점프 슛", date: "SK 나이츠", img: "images/5.jpg", note: "공중 밸런스" },
     { id: "m1", kind: "video", title: "서울 SK 나이츠 공식 KBL TV 하이라이트", date: "2026-12", url: "https://knights.kbl.or.kr/", note: "구단 공식 경기 영상·포토 모음" },
     { id: "m2", kind: "video", title: "11.14 부산 KCC전 800리바운드 경기 리포트", date: "2026-11-14", url: "https://courtside.ai.kr/games/S49G01N67", note: "코트 마진 +7 · 7득점 6리바 2어시" },
     { id: "m3", kind: "video", title: "최원혁 26-27 시즌 상세 기록 & 샷 차트", date: "2026-12", url: "https://kbl.la-boom.win/sports/kbl/player/290784", note: "시즌별·경기별 스탯 아카이브" }
