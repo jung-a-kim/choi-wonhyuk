@@ -44,63 +44,26 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-    padding: 0 0 14px;
+    padding: 12px 0 16px;
   }
   .photo-frame {
-    position: relative;
     width: 100%;
-    overflow: hidden;
     background: #8c091e;
   }
   .photo-frame img {
     width: 100%;
     height: auto;
-    max-height: 88vh;
-    object-fit: cover;
-    object-position: center 20%;
     display: block;
-  }
-  .photo-overlay {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 48px 20px 18px;
-    background: linear-gradient(to top, rgba(140, 9, 30, 0.92) 0%, rgba(140, 9, 30, 0.45) 55%, transparent 100%);
-    color: #ffffff;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .photo-overlay-title {
-    font-family: 'Black Han Sans', 'Do Hyeon', sans-serif;
-    font-size: 30px;
-    line-height: 1.05;
-  }
-  .photo-overlay-sub {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: rgba(255, 255, 255, 0.88);
-    margin-bottom: 4px;
-  }
-  .scroll-cue {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    white-space: nowrap;
   }
 
   /* Hero */
   .hero {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 30;
     background: var(--hero-bg);
     color: var(--hero-ink);
-    padding: 24px 20px 22px;
+    padding: 18px 20px 16px;
     overflow: hidden;
     border-bottom: 3px solid var(--red);
   }
@@ -206,9 +169,8 @@
 
   /* Nav Tabs */
   .tabs {
-    position: sticky;
-    top: 0;
-    z-index: 20;
+    position: relative;
+    z-index: 10;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     background: var(--surface);
@@ -549,23 +511,6 @@
 </head>
 <body>
 <div class="wrap">
-  <section class="photo-intro" aria-label="최원혁 선수 사진">
-    <div class="photo-frame">
-      <img src="images/1.jpg" alt="최원혁 선수 클로즈업">
-      <div class="photo-overlay">
-        <div>
-          <div class="photo-overlay-sub">SEOUL SK KNIGHTS · NO.03</div>
-          <div class="photo-overlay-title">최원혁</div>
-        </div>
-        <div class="scroll-cue">↓ 아래로 스크롤</div>
-      </div>
-    </div>
-    <div class="photo-frame"><img src="images/2.jpg" alt="최원혁 선수 세리머니"></div>
-    <div class="photo-frame"><img src="images/3.jpg" alt="최원혁 선수 레이업"></div>
-    <div class="photo-frame"><img src="images/4.jpg" alt="최원혁 선수 일상"></div>
-    <div class="photo-frame"><img src="images/5.jpg" alt="최원혁 선수 점프 슛"></div>
-  </section>
-
   <header class="hero">
     <div class="hero-top">
       <div>
@@ -592,6 +537,14 @@
       <div class="dday-badge" id="next-dday">D-2</div>
     </div>
   </header>
+
+  <section class="photo-intro" aria-label="최원혁 선수 사진">
+    <div class="photo-frame"><img src="images/1.jpg" alt="최원혁 선수 클로즈업"></div>
+    <div class="photo-frame"><img src="images/2.jpg" alt="최원혁 선수 세리머니"></div>
+    <div class="photo-frame"><img src="images/3.jpg" alt="최원혁 선수 레이업"></div>
+    <div class="photo-frame"><img src="images/4.jpg" alt="최원혁 선수 일상"></div>
+    <div class="photo-frame"><img src="images/5.jpg" alt="최원혁 선수 점프 슛"></div>
+  </section>
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="schedule">경기 일정</button>
