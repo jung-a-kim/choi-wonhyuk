@@ -594,22 +594,6 @@
       <span style="font-size:12px;color:var(--ink-2);">오늘 기준 D-day</span>
     </div>
     <div class="card" id="anni-list"></div>
-
-    <div class="card">
-      <div class="sec-head" style="margin-top:0;"><h3 class="sec-title" style="font-size:16px;">나만의 기념일 추가</h3></div>
-      <div class="add-form">
-        <input id="anni-title-in" type="text" placeholder="예: 첫 직관 날, 싸인 받은 날">
-        <div class="add-row">
-          <input id="anni-date-in" type="date" value="2026-12-19">
-          <select id="anni-type-in">
-            <option value="annual">매년 반복 (생일·기념일)</option>
-            <option value="once">특정 날짜 기록</option>
-          </select>
-        </div>
-        <input id="anni-desc-in" type="text" placeholder="짧은 메모 (선택)">
-        <button class="btn btn-primary" id="anni-add-btn">기념일 저장</button>
-      </div>
-    </div>
   </section>
 
   <!-- 4. 영상·사진 -->
@@ -623,32 +607,7 @@
       </div>
     </div>
     <div class="media-grid" id="media-grid"></div>
-
-    <div class="card" style="margin-top:14px;">
-      <div class="sec-head" style="margin-top:0;"><h3 class="sec-title" style="font-size:16px;">직관 사진 · 영상 추가하기</h3></div>
-      <div class="add-form">
-        <input id="media-title-in" type="text" placeholder="제목 (예: 12/19 잠실 DB전 워밍업)">
-        <div class="add-row">
-          <select id="media-kind-in">
-            <option value="photo">직관 사진 올리기</option>
-            <option value="video">영상 링크 추가</option>
-          </select>
-          <input id="media-date-in" type="date" value="2026-12-17">
-        </div>
-        <input id="media-url-in" type="url" placeholder="유튜브·인스타·X 링크 (영상일 때)" style="display:none;">
-        <input id="media-file-in" type="file" accept="image/*">
-        <button class="btn btn-primary" id="media-add-btn">아카이브에 추가</button>
-      </div>
-    </div>
   </section>
-
-  <div class="footer-cta">
-    <span>도메인 연결이나 메뉴·디자인 수정은 바로 말씀해 주세요.</span>
-    <div class="footer-links">
-      <a class="cta-edit" href="prompt:최원혁 팬페이지에서 수정하고 싶은 부분이 있어요">수정 요청</a>
-      <a class="cta-domain" href="prompt:최원혁 팬페이지를 가비아 도메인에 연결하고 싶어요">가비아 도메인 연결</a>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -773,22 +732,9 @@
   });
   renderSchedule();
 
-  // Anniversaries (per-item localStorage keys)
-  function getCustomAnni() {
-    const items = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith("anni_")) {
-        try { items.push(JSON.parse(localStorage.getItem(k))); } catch {}
-      }
-    }
-    return items;
-  }
   function renderAnni() {
-    const all = [...DEFAULT_ANNI, ...getCustomAnni()];
-    document.getElementById("anni-list").innerHTML = all.map(a => {
+    document.getElementById("anni-list").innerHTML = DEFAULT_ANNI.map(a => {
       const d = ddayText(a.date, a.type);
-      const isCustom = String(a.id).startsWith("anni_");
       return `
         <div class="anni-item">
           <div>
@@ -798,116 +744,40 @@
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
             <span class="anni-dday ${d.past ? "past" : ""}">${d.text}</span>
-            ${isCustom ? `<button class="btn btn-ghost" data-del-anni="${a.id}">삭제</button>` : ""}
           </div>
         </div>
       `;
     }).join("");
   }
-  document.getElementById("anni-add-btn").addEventListener("click", () => {
-    const title = document.getElementById("anni-title-in").value.trim();
-    const date = document.getElementById("anni-date-in").value;
-    const type = document.getElementById("anni-type-in").value;
-    const desc = document.getElementById("anni-desc-in").value.trim();
-    if (!title || !date) return;
-    const id = "anni_" + Date.now();
-    localStorage.setItem(id, JSON.stringify({ id, title, date, type, desc }));
-    document.getElementById("anni-title-in").value = "";
-    document.getElementById("anni-desc-in").value = "";
-    renderAnni();
-  });
-  document.getElementById("anni-list").addEventListener("click", e => {
-    const btn = e.target.closest("[data-del-anni]");
-    if (!btn) return;
-    localStorage.removeItem(btn.dataset.delAnni);
-    renderAnni();
-  });
   renderAnni();
 
-  // Media archive (per-item localStorage keys)
+  // Media archive
   let mediaFilter = "all";
-  const kindSel = document.getElementById("media-kind-in");
-  const urlIn = document.getElementById("media-url-in");
-  const fileIn = document.getElementById("media-file-in");
-  kindSel.addEventListener("change", () => {
-    const isPhoto = kindSel.value === "photo";
-    fileIn.style.display = isPhoto ? "block" : "none";
-    urlIn.style.display = isPhoto ? "none" : "block";
-  });
-
-  function getCustomMedia() {
-    const items = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith("media_")) {
-        try { items.push(JSON.parse(localStorage.getItem(k))); } catch {}
-      }
-    }
-    return items.sort((a, b) => (b.created || 0) - (a.created || 0));
-  }
   function renderMedia() {
-    const all = [...getCustomMedia(), ...DEFAULT_MEDIA];
-    const shown = mediaFilter === "all" ? all : all.filter(m => m.kind === mediaFilter);
-    document.getElementById("media-grid").innerHTML = shown.map(m => {
-      const isCustom = String(m.id).startsWith("media_");
-      return `
-        <div class="media-card">
-          <div class="media-thumb">
-            ${m.img ? `<img src="${m.img}" alt="${m.title}">` : `<span>${m.kind === "video" ? "▶ SK KNIGHTS #3" : "📷 PHOTO"}</span>`}
+    const shown = mediaFilter === "all" ? DEFAULT_MEDIA : DEFAULT_MEDIA.filter(m => m.kind === mediaFilter);
+    document.getElementById("media-grid").innerHTML = shown.map(m => `
+      <div class="media-card">
+        <div class="media-thumb">
+          ${m.img ? `<img src="${m.img}" alt="${m.title}">` : `<span>${m.kind === "video" ? "▶ SK KNIGHTS #3" : "📷 PHOTO"}</span>`}
+        </div>
+        <div class="media-body">
+          <div>
+            <div class="media-tag">${m.kind === "video" ? "VIDEO" : "PHOTO"} · ${m.date || ""}</div>
+            <div class="media-title">${m.title}</div>
+            ${m.note ? `<div class="media-meta">${m.note}</div>` : ""}
           </div>
-          <div class="media-body">
-            <div>
-              <div class="media-tag">${m.kind === "video" ? "VIDEO" : "PHOTO"} · ${m.date || ""}</div>
-              <div class="media-title">${m.title}</div>
-              ${m.note ? `<div class="media-meta">${m.note}</div>` : ""}
-            </div>
-            <div class="media-actions">
-              ${m.url ? `<a class="link-btn" href="${m.url}" target="_blank" rel="noopener">열어보기 →</a>` : `<span></span>`}
-              ${isCustom ? `<button class="btn btn-ghost" data-del-media="${m.id}">삭제</button>` : ""}
-            </div>
+          <div class="media-actions">
+            ${m.url ? `<a class="link-btn" href="${m.url}" target="_blank" rel="noopener">열어보기 →</a>` : `<span></span>`}
           </div>
         </div>
-      `;
-    }).join("");
+      </div>
+    `).join("");
   }
   document.getElementById("media-filter").addEventListener("click", e => {
     const btn = e.target.closest(".chip");
     if (!btn) return;
     mediaFilter = btn.dataset.mfilter;
     document.querySelectorAll("#media-filter .chip").forEach(c => c.classList.toggle("active", c === btn));
-    renderMedia();
-  });
-  document.getElementById("media-add-btn").addEventListener("click", () => {
-    const title = document.getElementById("media-title-in").value.trim();
-    const kind = kindSel.value;
-    const date = document.getElementById("media-date-in").value;
-    if (!title) return;
-    if (kind === "video") {
-      const url = urlIn.value.trim();
-      if (!url) return;
-      const id = "media_" + Date.now();
-      localStorage.setItem(id, JSON.stringify({ id, kind, title, date, url, created: Date.now() }));
-      document.getElementById("media-title-in").value = "";
-      urlIn.value = "";
-      renderMedia();
-      return;
-    }
-    const file = fileIn.files && fileIn.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const id = "media_" + Date.now();
-      localStorage.setItem(id, JSON.stringify({ id, kind: "photo", title, date, img: reader.result, created: Date.now() }));
-      document.getElementById("media-title-in").value = "";
-      fileIn.value = "";
-      renderMedia();
-    };
-    reader.readAsDataURL(file);
-  });
-  document.getElementById("media-grid").addEventListener("click", e => {
-    const btn = e.target.closest("[data-del-media]");
-    if (!btn) return;
-    localStorage.removeItem(btn.dataset.delMedia);
     renderMedia();
   });
   renderMedia();
