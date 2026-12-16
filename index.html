@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>최원혁 #3 팬페이지 · 서울 SK 나이츠</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
   :root {
     --bg: #c8102e;
@@ -64,9 +68,9 @@
     z-index: 30;
     background: var(--hero-bg);
     color: var(--hero-ink);
-    padding: 18px 20px 16px;
+    padding: 10px 16px 10px;
     overflow: hidden;
-    border-bottom: 3px solid var(--red);
+    border-bottom: 2px solid var(--red);
   }
   .hero::before {
     content: "";
@@ -101,12 +105,12 @@
   .hero-name-row {
     display: flex;
     align-items: baseline;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 8px;
+    margin-top: 4px;
   }
   .hero-num {
     font-family: 'Barlow Condensed', 'Black Han Sans', sans-serif;
-    font-size: 52px;
+    font-size: 32px;
     font-weight: 800;
     line-height: 0.95;
     color: var(--red);
@@ -114,57 +118,57 @@
   }
   .hero-name {
     font-family: 'Black Han Sans', 'Do Hyeon', sans-serif;
-    font-size: 36px;
+    font-size: 26px;
     font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.01em;
   }
   .hero-sub {
-    margin-top: 6px;
-    font-size: 13px;
+    margin-top: 2px;
+    font-size: 11px;
     color: rgba(255, 255, 255, 0.72);
   }
   .jersey-svg {
-    width: 82px;
-    height: 92px;
+    width: 48px;
+    height: 54px;
     flex-shrink: 0;
-    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
   }
   .next-game-strip {
     position: relative;
-    margin-top: 16px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
   }
   .next-label {
-    font-size: 11px;
+    font-size: 10px;
     color: #ffe4e8;
     font-weight: 700;
     letter-spacing: 0.04em;
   }
   .next-match {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    margin-top: 2px;
+    margin-top: 1px;
   }
   .next-meta {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.68);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.72);
   }
   .dday-badge {
     font-family: 'Barlow Condensed', sans-serif;
-    font-size: 24px;
+    font-size: 18px;
     font-weight: 800;
     background: #ffffff;
     color: #c8102e;
-    padding: 6px 12px;
-    border-radius: 10px;
+    padding: 4px 10px;
+    border-radius: 8px;
     white-space: nowrap;
   }
 
@@ -208,7 +212,7 @@
   }
 
   /* Sections */
-  .panel { display: none; padding: 16px; }
+  .panel { display: none; padding: 16px 16px 48px; min-height: calc(100vh - var(--header-h, 150px) - 48px); }
   .panel.active { display: block; }
 
   .sec-head {
@@ -725,6 +729,15 @@
       document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      const photoIntroEl = document.querySelector(".photo-intro");
+      if (photoIntroEl) {
+        const targetY = photoIntroEl.offsetTop + photoIntroEl.offsetHeight;
+        if (window.scrollY > targetY) {
+          window.scrollTo({ top: targetY, behavior: "instant" });
+        } else if (window.scrollY < targetY) {
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        }
+      }
     });
   });
 
