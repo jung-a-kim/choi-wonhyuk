@@ -170,8 +170,9 @@
 
   /* Nav Tabs */
   .tabs {
-    position: relative;
-    z-index: 10;
+    position: sticky;
+    top: var(--header-h, 250px);
+    z-index: 25;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     background: var(--surface);
@@ -639,6 +640,17 @@
 
 <script>
 (function() {
+  const heroEl = document.querySelector(".hero");
+  function syncHeaderHeight() {
+    if (heroEl) {
+      document.documentElement.style.setProperty("--header-h", heroEl.offsetHeight + "px");
+    }
+  }
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
+  if (typeof ResizeObserver !== "undefined" && heroEl) {
+    new ResizeObserver(syncHeaderHeight).observe(heroEl);
+  }
   const UPCOMING_GAMES = [
     { date: "2026-12-19", label: "12.19(토)", time: "14:00", opp: "원주 DB", home: true, place: "잠실학생체육관" },
     { date: "2026-12-20", label: "12.20(일)", time: "16:30", opp: "고양 소노", home: false, place: "고양소노아레나" },
