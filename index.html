@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>최원혁 #3 팬페이지 · 서울 SK 나이츠</title>
+<style>
+  :root {
+    --bg: #c8102e;
+    --surface: #a90c25;
+    --surface-2: #8c091e;
+    --ink: #ffffff;
+    --ink-2: rgba(255, 255, 255, 0.8);
+    --line: rgba(255, 255, 255, 0.22);
+    --red: #ffffff;
+    --red-soft: rgba(255, 255, 255, 0.16);
+    --gold: #ffe082;
+    --win: #bbf7d0;
+    --win-bg: rgba(34, 197, 94, 0.26);
+    --loss: #fecaca;
+    --loss-bg: rgba(0, 0, 0, 0.28);
+    --hero-bg: #a30b23;
+    --hero-ink: #ffffff;
+    --shadow: 0 8px 24px rgba(60, 0, 12, 0.28);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: linear-gradient(180deg, #d81434 0%, #b80d28 55%, #990920 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 820px;
+    margin: 0 auto;
+    padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+    padding: 24px 20px 22px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--red);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 88% 18%, rgba(227, 25, 55, 0.34), transparent 52%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 44px);
+    pointer-events: none;
+  }
+  .hero-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .team-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+  }
+  .hero-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .hero-num {
+    font-family: 'Barlow Condensed', 'Black Han Sans', sans-serif;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 0.95;
+    color: var(--red);
+    letter-spacing: -0.02em;
+  }
+  .hero-name {
+    font-family: 'Black Han Sans', 'Do Hyeon', sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .jersey-svg {
+    width: 82px;
+    height: 92px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  }
+  .next-game-strip {
+    position: relative;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .next-label {
+    font-size: 11px;
+    color: #ffe4e8;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .next-match {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .next-meta {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.68);
+  }
+  .dday-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    background: #ffffff;
+    color: #c8102e;
+    padding: 6px 12px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* Nav Tabs */
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 0 8px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 6px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.15s;
+  }
+  .tab-btn.active {
+    color: var(--red);
+    font-weight: 700;
+  }
+  .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 16%;
+    right: 16%;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--red);
+  }
+
+  /* Sections */
+  .panel { display: none; padding: 16px; }
+  .panel.active { display: block; }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px 0 12px;
+    gap: 8px;
+  }
+  .sec-title {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 19px;
+    margin: 0;
+  }
+  .chip-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+
+  /* Schedule list */
+  .game-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .game-item:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .game-item:first-child { padding-top: 2px; }
+  .game-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .game-opp {
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .badge-home { background: var(--red-soft); color: var(--red); }
+  .badge-away { background: var(--surface-2); color: var(--ink-2); }
+  .badge-win { background: var(--win-bg); color: var(--win); }
+  .badge-loss { background: var(--loss-bg); color: var(--loss); }
+  .game-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .game-time {
+    font-family: 'Barlow Condensed', monospace;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .game-place {
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+
+  /* Stats */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (min-width: 600px) {
+    .stat-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--red);
+    line-height: 1.05;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .career-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .career-row:last-child { border-bottom: 0; }
+  .career-row strong { font-family: 'JetBrains Mono', monospace; }
+
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  th, td {
+    padding: 8px 7px;
+    text-align: right;
+    border-bottom: 1px solid var(--line);
+  }
+  th:first-child, td:first-child,
+  th:nth-child(2), td:nth-child(2) { text-align: left; }
+  th { color: var(--ink-2); font-weight: 600; }
+
+  /* Anniversaries */
+  .anni-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .anni-item:last-child { border-bottom: 0; }
+  .anni-title { font-size: 15px; font-weight: 700; }
+  .anni-date { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .anni-desc { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  .anni-dday {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+    background: var(--red-soft);
+    color: var(--red);
+    white-space: nowrap;
+  }
+  .anni-dday.past {
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+
+  /* Forms */
+  .add-form {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .add-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  input, select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.18);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+  }
+  input::placeholder { color: rgba(255, 255, 255, 0.58); }
+  .btn {
+    appearance: none;
+    border: 0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: #ffffff;
+    color: #c8102e;
+  }
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--ink);
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  /* Media archive */
+  .media-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 600px) {
+    .media-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .media-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+  .media-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--hero-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Do Hyeon', sans-serif;
+    font-size: 18px;
+    position: relative;
+  }
+  .media-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .media-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .media-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .media-title { font-size: 14px; font-weight: 700; }
+  .media-meta { font-size: 12px; color: var(--ink-2); }
+  .media-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 4px; }
+  a.link-btn {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Footer actions */
+  .footer-cta {
+    margin: 18px 16px 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .footer-links { display: flex; gap: 8px; flex-wrap: wrap; }
+  .footer-links a {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .cta-edit { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .cta-domain { background: #ffffff; color: #c8102e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <span class="team-pill">서울 SK 나이츠 · ONE CLUB MAN</span>
+        <div class="hero-name-row">
+          <span class="hero-num">03</span>
+          <h1 class="hero-name" style="margin:0;">최원혁</h1>
+        </div>
+        <div class="hero-sub">포인트 가드 · 1992.08.07 · 183cm · 2014 KBL 드래프트 2R 3순위</div>
+      </div>
+      <svg class="jersey-svg" viewBox="0 0 100 112" aria-hidden="true">
+        <path d="M26 8 L38 8 C41 18 59 18 62 8 L74 8 L88 26 L78 36 L78 104 L22 104 L22 36 L12 26 Z" fill="#e31937" stroke="#ffffff" stroke-width="3"/>
+        <path d="M38 8 C41 20 59 20 62 8" fill="none" stroke="#14151a" stroke-width="3"/>
+        <text x="50" y="42" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" letter-spacing="1.5">KNIGHTS</text>
+        <text x="50" y="80" text-anchor="middle" fill="#ffffff" font-size="38" font-weight="900" font-family="Barlow Condensed, sans-serif">3</text>
+      </svg>
+    </div>
+    <div class="next-game-strip">
+      <div>
+        <div class="next-label">NEXT GAME · 잠실 홈</div>
+        <div class="next-match" id="next-match-title">12.19(토) 14:00 vs 원주 DB</div>
+        <div class="next-meta" id="next-match-meta">잠실학생체육관 · 시즌 3위 (10승 9패)</div>
+      </div>
+      <div class="dday-badge" id="next-dday">D-2</div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="schedule">경기 일정</button>
+    <button class="tab-btn" data-tab="stats">기록</button>
+    <button class="tab-btn" data-tab="anni">기념일</button>
+    <button class="tab-btn" data-tab="media">영상·사진</button>
+  </nav>
+
+  <!-- 1. 경기 일정 -->
+  <section id="tab-schedule" class="panel active">
+    <div class="sec-head">
+      <h2 class="sec-title">26-27 시즌 일정</h2>
+      <div class="chip-row" id="sched-filter">
+        <button class="chip active" data-filter="upcoming">예정 경기</button>
+        <button class="chip" data-filter="home">홈만 보기</button>
+        <button class="chip" data-filter="results">최근 결과</button>
+      </div>
+    </div>
+    <div class="card" id="schedule-list"></div>
+  </section>
+
+  <!-- 2. 기록 -->
+  <section id="tab-stats" class="panel">
+    <div class="sec-head">
+      <h2 class="sec-title">26-27 시즌 평균</h2>
+      <span style="font-size:12px;color:var(--ink-2);">13경기 기준 (12/15까지)</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="stat-val">15.9</div><div class="stat-lbl">출전(분)</div></div>
+      <div class="stat-box"><div class="stat-val">1.5</div><div class="stat-lbl">득점</div></div>
+      <div class="stat-box"><div class="stat-val">2.4</div><div class="stat-lbl">리바운드</div></div>
+      <div class="stat-box"><div class="stat-val">1.2</div><div class="stat-lbl">어시스트</div></div>
+      <div class="stat-box"><div class="stat-val">0.8</div><div class="stat-lbl">스틸</div></div>
+      <div class="stat-box"><div class="stat-val">37.5%</div><div class="stat-lbl">3점 성공률</div></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head" style="margin-top:0;"><h3 class="sec-title" style="font-size:16px;">통산 커리어</h3></div>
+      <div class="career-row"><span>정규리그 통산 출전</span><strong>430경기 (249승 181패)</strong></div>
+      <div class="career-row"><span>통산 득점</span><strong>836점 (평균 1.9점)</strong></div>
+      <div class="career-row"><span>정규리그 통산 리바운드</span><strong>800+개 (PO 포함 846+)</strong></div>
+      <div class="career-row"><span>어시스트 / 스틸</span><strong>평균 1.5개 / 0.6개</strong></div>
+      <div class="career-row"><span>주요 수상·우승</span><strong>우승 2회 · 18-19 수비 5걸</strong></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-head" style="margin-top:0;"><h3 class="sec-title" style="font-size:16px;">최근 출전 경기</h3></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>날짜</th><th>상대</th><th>출전</th><th>득점</th><th>리바</th><th>어시</th><th>스틸</th><th>3점</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>12.15</td><td>vs KT</td><td colspan="6" style="text-align:center;color:var(--ink-2);">결장 (팀 75-92 패)</td></tr>
+            <tr><td>12.13</td><td>vs 정관장</td><td colspan="6" style="text-align:center;color:var(--ink-2);">결장 (팀 69-64 승)</td></tr>
+            <tr><td>12.11</td><td>vs KCC</td><td colspan="6" style="text-align:center;color:var(--ink-2);">결장 (팀 87-81 승)</td></tr>
+            <tr><td>12.07</td><td>@ LG</td><td>14:29</td><td>3</td><td>1</td><td>2</td><td>2</td><td>1/2</td></tr>
+            <tr><td>12.05</td><td>@ DB</td><td>17:20</td><td>0</td><td>5</td><td>0</td><td>2</td><td>0/0</td></tr>
+            <tr><td>12.03</td><td>@ 소노</td><td>29:47</td><td>6</td><td>7</td><td>0</td><td>1</td><td>1/1</td></tr>
+            <tr><td>11.19</td><td>@ KT</td><td>29:34</td><td>0</td><td>2</td><td>3</td><td>0</td><td>0/1</td></tr>
+            <tr><td>11.16</td><td>vs 모비스</td><td>30:29</td><td>2</td><td>4</td><td>3</td><td>2</td><td>0/1</td></tr>
+            <tr><td>11.14</td><td>@ KCC</td><td>27:22</td><td>7</td><td>6</td><td>2</td><td>0</td><td>1/1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 기념일 -->
+  <section id="tab-anni" class="panel">
+    <div class="sec-head">
+      <h2 class="sec-title">선수 개인 기념일</h2>
+      <span style="font-size:12px;color:var(--ink-2);">오늘 기준 D-day</span>
+    </div>
+    <div class="card" id="anni-list"></div>
+
+    <div class="card">
+      <div class="sec-head" style="margin-top:0;"><h3 class="sec-title" style="font-size:16px;">나만의 기념일 추가</h3></div>
+      <div class="add-form">
+        <input id="anni-title-in" type="text" placeholder="예: 첫 직관 날, 싸인 받은 날">
+        <div class="add-row">
+          <input id="anni-date-in" type="date" value="2026-12-19">
+          <select id="anni-type-in">
+            <option value="annual">매년 반복 (생일·기념일)</option>
+            <option value="once">특정 날짜 기록</option>
+          </select>
+        </div>
+        <input id="anni-desc-in" type="text" placeholder="짧은 메모 (선택)">
+        <button class="btn btn-primary" id="anni-add-btn">기념일 저장</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 영상·사진 -->
+  <section id="tab-media" class="panel">
+    <div class="sec-head">
+      <h2 class="sec-title">영상 · 직관 아카이브</h2>
+      <div class="chip-row" id="media-filter">
+        <button class="chip active" data-mfilter="all">전체</button>
+        <button class="chip" data-mfilter="photo">사진</button>
+        <button class="chip" data-mfilter="video">영상</button>
+      </div>
+    </div>
+    <div class="media-grid" id="media-grid"></div>
+
+    <div class="card" style="margin-top:14px;">
+      <div class="sec-head" style="margin-top:0;"><h3 class="sec-title" style="font-size:16px;">직관 사진 · 영상 추가하기</h3></div>
+      <div class="add-form">
+        <input id="media-title-in" type="text" placeholder="제목 (예: 12/19 잠실 DB전 워밍업)">
+        <div class="add-row">
+          <select id="media-kind-in">
+            <option value="photo">직관 사진 올리기</option>
+            <option value="video">영상 링크 추가</option>
+          </select>
+          <input id="media-date-in" type="date" value="2026-12-17">
+        </div>
+        <input id="media-url-in" type="url" placeholder="유튜브·인스타·X 링크 (영상일 때)" style="display:none;">
+        <input id="media-file-in" type="file" accept="image/*">
+        <button class="btn btn-primary" id="media-add-btn">아카이브에 추가</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-cta">
+    <span>도메인 연결이나 메뉴·디자인 수정은 바로 말씀해 주세요.</span>
+    <div class="footer-links">
+      <a class="cta-edit" href="prompt:최원혁 팬페이지에서 수정하고 싶은 부분이 있어요">수정 요청</a>
+      <a class="cta-domain" href="prompt:최원혁 팬페이지를 가비아 도메인에 연결하고 싶어요">가비아 도메인 연결</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const UPCOMING_GAMES = [
+    { date: "2026-12-19", label: "12.19(토)", time: "14:00", opp: "원주 DB", home: true, place: "잠실학생체육관" },
+    { date: "2026-12-20", label: "12.20(일)", time: "16:30", opp: "고양 소노", home: false, place: "고양소노아레나" },
+    { date: "2026-12-25", label: "12.25(금)", time: "16:30", opp: "서울 삼성", home: true, place: "잠실학생체육관" },
+    { date: "2026-12-27", label: "12.27(일)", time: "14:00", opp: "울산 현대모비스", home: true, place: "잠실학생체육관" },
+    { date: "2027-01-01", label: "01.01(금)", time: "16:30", opp: "울산 현대모비스", home: false, place: "울산동천체육관" },
+    { date: "2027-01-03", label: "01.03(일)", time: "14:00", opp: "대구 한국가스공사", home: false, place: "대구체육관" },
+    { date: "2027-01-06", label: "01.06(수)", time: "19:00", opp: "대구 한국가스공사", home: false, place: "대구체육관" },
+    { date: "2027-01-09", label: "01.09(토)", time: "14:00", opp: "수원 KT", home: false, place: "수원KT소닉붐아레나" },
+    { date: "2027-01-10", label: "01.10(일)", time: "14:00", opp: "창원 LG", home: true, place: "잠실학생체육관" }
+  ];
+
+  const RECENT_RESULTS = [
+    { label: "12.15(화)", opp: "수원 KT", home: true, score: "75 : 92", win: false, note: "결장" },
+    { label: "12.13(일)", opp: "안양 정관장", home: true, score: "69 : 64", win: true, note: "SK 통산 800승" },
+    { label: "12.11(금)", opp: "부산 KCC", home: true, score: "87 : 81", win: true, note: "결장" },
+    { label: "12.07(월)", opp: "창원 LG", home: false, score: "61 : 85", win: false, note: "3점 1 · 2어시" },
+    { label: "12.05(토)", opp: "원주 DB", home: false, score: "82 : 65", win: true, note: "5리바 · 2스틸" },
+    { label: "12.03(목)", opp: "고양 소노", home: false, score: "73 : 81", win: false, note: "6점 · 7리바" }
+  ];
+
+  const DEFAULT_ANNI = [
+    { id: "bday", title: "🎂 최원혁 선수 생일", date: "1992-08-07", type: "annual", desc: "매년 8월 7일" },
+    { id: "rebound800", title: "🏅 정규리그 통산 800리바운드 달성", date: "2026-11-14", type: "once", desc: "부산 KCC전 1쿼터 3:11 수비리바운드" },
+    { id: "fa3", title: "✍️ 세 번째 FA 3년 재계약", date: "2026-05-28", type: "annual", desc: "“꼭 SK에서 은퇴하고 싶다” 원클럽맨 동행" },
+    { id: "discharge", title: "🫡 상무 전역일", date: "2021-01-11", type: "once", desc: "등번호 3번 복귀" }
+  ];
+
+  const DEFAULT_MEDIA = [
+    { id: "m1", kind: "video", title: "서울 SK 나이츠 공식 KBL TV 하이라이트", date: "2026-12", url: "https://knights.kbl.or.kr/", note: "구단 공식 경기 영상·포토 모음" },
+    { id: "m2", kind: "video", title: "11.14 부산 KCC전 800리바운드 경기 리포트", date: "2026-11-14", url: "https://courtside.ai.kr/games/S49G01N67", note: "코트 마진 +7 · 7득점 6리바 2어시" },
+    { id: "m3", kind: "video", title: "최원혁 26-27 시즌 상세 기록 & 샷 차트", date: "2026-12", url: "https://kbl.la-boom.win/sports/kbl/player/290784", note: "시즌별·경기별 스탯 아카이브" }
+  ];
+
+  function todayMidnight() {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  function parseYMD(s) {
+    const [y, m, d] = s.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function ddayText(dateStr, type) {
+    const today = todayMidnight();
+    let target = parseYMD(dateStr);
+    if (type === "annual") {
+      target = new Date(today.getFullYear(), target.getMonth(), target.getDate());
+      if (target < today) target = new Date(today.getFullYear() + 1, target.getMonth(), target.getDate());
+    }
+    const diff = Math.round((target - today) / 86400000);
+    if (diff === 0) return { text: "D-DAY", past: false };
+    if (diff > 0) return { text: "D-" + diff, past: false };
+    return { text: "D+" + Math.abs(diff), past: true };
+  }
+
+  // Next game banner
+  const today = todayMidnight();
+  const nextG = UPCOMING_GAMES.find(g => parseYMD(g.date) >= today) || UPCOMING_GAMES[0];
+  document.getElementById("next-match-title").textContent = `${nextG.label} ${nextG.time} vs ${nextG.opp}`;
+  document.getElementById("next-match-meta").textContent = `${nextG.place} · ${nextG.home ? "홈 경기" : "원정 경기"}`;
+  document.getElementById("next-dday").textContent = ddayText(nextG.date, "once").text;
+
+  // Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Schedule
+  let schedFilter = "upcoming";
+  function renderSchedule() {
+    const box = document.getElementById("schedule-list");
+    if (schedFilter === "results") {
+      box.innerHTML = RECENT_RESULTS.map(r => `
+        <div class="game-item">
+          <div>
+            <div class="game-date">${r.label} · ${r.note}</div>
+            <div class="game-opp">
+              <span class="badge ${r.home ? "badge-home" : "badge-away"}">${r.home ? "홈" : "원정"}</span>
+              <span>${r.opp}</span>
+            </div>
+          </div>
+          <div class="game-right">
+            <span class="badge ${r.win ? "badge-win" : "badge-loss"}">${r.win ? "승" : "패"}</span>
+            <div class="game-time">${r.score}</div>
+          </div>
+        </div>
+      `).join("");
+      return;
+    }
+    const list = schedFilter === "home" ? UPCOMING_GAMES.filter(g => g.home) : UPCOMING_GAMES;
+    box.innerHTML = list.map(g => `
+      <div class="game-item">
+        <div>
+          <div class="game-date">${g.label} · ${ddayText(g.date, "once").text}</div>
+          <div class="game-opp">
+            <span class="badge ${g.home ? "badge-home" : "badge-away"}">${g.home ? "홈" : "원정"}</span>
+            <span>vs ${g.opp}</span>
+          </div>
+        </div>
+        <div class="game-right">
+          <div class="game-time">${g.time}</div>
+          <div class="game-place">${g.place}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+  document.getElementById("sched-filter").addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    schedFilter = btn.dataset.filter;
+    document.querySelectorAll("#sched-filter .chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderSchedule();
+  });
+  renderSchedule();
+
+  // Anniversaries (per-item localStorage keys)
+  function getCustomAnni() {
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("anni_")) {
+        try { items.push(JSON.parse(localStorage.getItem(k))); } catch {}
+      }
+    }
+    return items;
+  }
+  function renderAnni() {
+    const all = [...DEFAULT_ANNI, ...getCustomAnni()];
+    document.getElementById("anni-list").innerHTML = all.map(a => {
+      const d = ddayText(a.date, a.type);
+      const isCustom = String(a.id).startsWith("anni_");
+      return `
+        <div class="anni-item">
+          <div>
+            <div class="anni-title">${a.title}</div>
+            <div class="anni-date">${a.date}${a.type === "annual" ? " · 매년" : ""}</div>
+            ${a.desc ? `<div class="anni-desc">${a.desc}</div>` : ""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="anni-dday ${d.past ? "past" : ""}">${d.text}</span>
+            ${isCustom ? `<button class="btn btn-ghost" data-del-anni="${a.id}">삭제</button>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+  document.getElementById("anni-add-btn").addEventListener("click", () => {
+    const title = document.getElementById("anni-title-in").value.trim();
+    const date = document.getElementById("anni-date-in").value;
+    const type = document.getElementById("anni-type-in").value;
+    const desc = document.getElementById("anni-desc-in").value.trim();
+    if (!title || !date) return;
+    const id = "anni_" + Date.now();
+    localStorage.setItem(id, JSON.stringify({ id, title, date, type, desc }));
+    document.getElementById("anni-title-in").value = "";
+    document.getElementById("anni-desc-in").value = "";
+    renderAnni();
+  });
+  document.getElementById("anni-list").addEventListener("click", e => {
+    const btn = e.target.closest("[data-del-anni]");
+    if (!btn) return;
+    localStorage.removeItem(btn.dataset.delAnni);
+    renderAnni();
+  });
+  renderAnni();
+
+  // Media archive (per-item localStorage keys)
+  let mediaFilter = "all";
+  const kindSel = document.getElementById("media-kind-in");
+  const urlIn = document.getElementById("media-url-in");
+  const fileIn = document.getElementById("media-file-in");
+  kindSel.addEventListener("change", () => {
+    const isPhoto = kindSel.value === "photo";
+    fileIn.style.display = isPhoto ? "block" : "none";
+    urlIn.style.display = isPhoto ? "none" : "block";
+  });
+
+  function getCustomMedia() {
+    const items = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("media_")) {
+        try { items.push(JSON.parse(localStorage.getItem(k))); } catch {}
+      }
+    }
+    return items.sort((a, b) => (b.created || 0) - (a.created || 0));
+  }
+  function renderMedia() {
+    const all = [...getCustomMedia(), ...DEFAULT_MEDIA];
+    const shown = mediaFilter === "all" ? all : all.filter(m => m.kind === mediaFilter);
+    document.getElementById("media-grid").innerHTML = shown.map(m => {
+      const isCustom = String(m.id).startsWith("media_");
+      return `
+        <div class="media-card">
+          <div class="media-thumb">
+            ${m.img ? `<img src="${m.img}" alt="${m.title}">` : `<span>${m.kind === "video" ? "▶ SK KNIGHTS #3" : "📷 PHOTO"}</span>`}
+          </div>
+          <div class="media-body">
+            <div>
+              <div class="media-tag">${m.kind === "video" ? "VIDEO" : "PHOTO"} · ${m.date || ""}</div>
+              <div class="media-title">${m.title}</div>
+              ${m.note ? `<div class="media-meta">${m.note}</div>` : ""}
+            </div>
+            <div class="media-actions">
+              ${m.url ? `<a class="link-btn" href="${m.url}" target="_blank" rel="noopener">열어보기 →</a>` : `<span></span>`}
+              ${isCustom ? `<button class="btn btn-ghost" data-del-media="${m.id}">삭제</button>` : ""}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+  document.getElementById("media-filter").addEventListener("click", e => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    mediaFilter = btn.dataset.mfilter;
+    document.querySelectorAll("#media-filter .chip").forEach(c => c.classList.toggle("active", c === btn));
+    renderMedia();
+  });
+  document.getElementById("media-add-btn").addEventListener("click", () => {
+    const title = document.getElementById("media-title-in").value.trim();
+    const kind = kindSel.value;
+    const date = document.getElementById("media-date-in").value;
+    if (!title) return;
+    if (kind === "video") {
+      const url = urlIn.value.trim();
+      if (!url) return;
+      const id = "media_" + Date.now();
+      localStorage.setItem(id, JSON.stringify({ id, kind, title, date, url, created: Date.now() }));
+      document.getElementById("media-title-in").value = "";
+      urlIn.value = "";
+      renderMedia();
+      return;
+    }
+    const file = fileIn.files && fileIn.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const id = "media_" + Date.now();
+      localStorage.setItem(id, JSON.stringify({ id, kind: "photo", title, date, img: reader.result, created: Date.now() }));
+      document.getElementById("media-title-in").value = "";
+      fileIn.value = "";
+      renderMedia();
+    };
+    reader.readAsDataURL(file);
+  });
+  document.getElementById("media-grid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-del-media]");
+    if (!btn) return;
+    localStorage.removeItem(btn.dataset.delMedia);
+    renderMedia();
+  });
+  renderMedia();
+})();
+</script>
+</body>
+</html>
