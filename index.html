@@ -56,19 +56,172 @@
 
   /* Photo Intro Gallery */
   .photo-intro {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 12px 0 16px;
   }
   .photo-frame {
+    position: relative;
     width: 100%;
     background: #8c091e;
+    overflow: hidden;
   }
   .photo-frame img {
     width: 100%;
     height: auto;
     display: block;
+  }
+  .photo-frame.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .photo-frame.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .mag-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 96px 20px 22px;
+    background: linear-gradient(180deg, rgba(153, 9, 32, 0) 0%, rgba(153, 9, 32, 0.72) 48%, rgba(153, 9, 32, 0.96) 100%);
+    color: #ffffff;
+    pointer-events: none;
+  }
+  .mag-line {
+    width: 44px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 8px;
+  }
+  .mag-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+  .mag-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 0.95;
+    margin-top: 2px;
+    letter-spacing: -0.02em;
+  }
+  .mag-title {
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+  .mag-sub {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 2px;
+  }
+  .mag-pill {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+  }
+  /* Court line background */
+  .court-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .court-bg svg {
+    width: 100%;
+    height: 100%;
+    opacity: 0.14;
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+  }
+  /* Magazine Stat Archive */
+  .milestone-card {
+    position: relative;
+    overflow: hidden;
+    background: rgba(140, 9, 30, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 18px;
+    padding: 18px 18px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+  .milestone-wm {
+    position: absolute;
+    right: 14px;
+    top: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.11);
+    pointer-events: none;
+  }
+  .milestone-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .milestone-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-top: 4px;
+  }
+  .milestone-desc {
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+  .milestone-sub {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .archive-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .archive-card {
+    background: rgba(140, 9, 30, 0.84);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    box-shadow: var(--shadow);
+  }
+  .archive-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .archive-lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-top: 8px;
+  }
+  .archive-sub {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin-top: 2px;
   }
 
   /* Hero */
@@ -528,62 +681,72 @@
 </style>
 </head>
 <body>
+<div class="court-bg" aria-hidden="true">
+  <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+    <line x1="0" y1="260" x2="390" y2="260" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="195" cy="260" r="68" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="195" cy="260" r="24" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    <path d="M25 844 L25 690 A170 170 0 0 1 365 690 L365 844" fill="none" stroke="#ffffff" stroke-width="2.2"/>
+    <rect x="120" y="610" width="150" height="234" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    <circle cx="195" cy="610" r="54" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+  </svg>
+</div>
 <div class="wrap">
   <header class="hero">
     <div class="hero-top">
       <div>
         <span class="team-pill">서울 SK 나이츠 · ONE CLUB MAN</span>
         <div class="hero-name-row">
-          <span class="hero-num">03</span>
+          <span class="hero-num">3</span>
           <h1 class="hero-name" style="margin:0;">최원혁</h1>
         </div>
         <div class="hero-sub">포인트 가드 · 1992.08.07 · 183cm · 2014 KBL 드래프트 2R 3순위</div>
       </div>
-      <svg class="jersey-svg" viewBox="0 0 120 136" aria-hidden="true">
+      <svg class="jersey-svg" viewBox="0 0 120 144" aria-hidden="true">
         <defs>
           <linearGradient id="skRed2627" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#e81d32"/>
             <stop offset="100%" stop-color="#c61124"/>
           </linearGradient>
           <clipPath id="jerseyClip2627">
-            <path d="M34 10 L46 10 L60 28 L74 10 L86 10 C89 28 96 42 104 48 L100 124 C100 127 97 129 94 129 L26 129 C23 129 20 127 20 124 L16 48 C24 42 31 28 34 10 Z"/>
+            <path d="M33 19 L46 14 L60 33 L74 14 L87 19 C90 35 97 48 104 54 L100 130 C100 133 97 135 94 135 L26 135 C23 135 20 133 20 130 L16 54 C23 48 30 35 33 19 Z"/>
           </clipPath>
         </defs>
-        <!-- Jersey body -->
-        <path d="M34 10 L46 10 L60 28 L74 10 L86 10 C89 28 96 42 104 48 L100 124 C100 127 97 129 94 129 L26 129 C23 129 20 127 20 124 L16 48 C24 42 31 28 34 10 Z" fill="url(#skRed2627)"/>
+        <!-- Full unclipped jersey body -->
+        <path d="M33 19 L46 14 L60 33 L74 14 L87 19 C90 35 97 48 104 54 L100 130 C100 133 97 135 94 135 L26 135 C23 135 20 133 20 130 L16 54 C23 48 30 35 33 19 Z" fill="url(#skRed2627)"/>
         <!-- White side panels with red diagonal notches -->
         <g clip-path="url(#jerseyClip2627)">
-          <polygon points="16,48 25,48 27,129 18,129" fill="#ffffff"/>
-          <polygon points="16,66 26,60 26,67 16,73" fill="#d91628"/>
-          <polygon points="17,88 27,82 27,89 17,95" fill="#d91628"/>
-          <polygon points="104,48 95,48 93,129 102,129" fill="#ffffff"/>
-          <polygon points="104,66 94,60 94,67 104,73" fill="#d91628"/>
-          <polygon points="103,88 93,82 93,89 103,95" fill="#d91628"/>
+          <polygon points="16,54 25,54 27,135 18,135" fill="#ffffff"/>
+          <polygon points="16,72 26,66 26,73 16,79" fill="#d91628"/>
+          <polygon points="17,94 27,88 27,95 17,101" fill="#d91628"/>
+          <polygon points="104,54 95,54 93,135 102,135" fill="#ffffff"/>
+          <polygon points="104,72 94,66 94,73 104,79" fill="#d91628"/>
+          <polygon points="103,94 93,88 93,95 103,101" fill="#d91628"/>
         </g>
-        <!-- White & dark rib trim on V-neck and armholes -->
-        <path d="M46 10 L60 29 L74 10" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linejoin="round"/>
-        <path d="M47 10 L60 27.5 L73 10" fill="none" stroke="#181214" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M34 10 C31 28 24 42 16 48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-        <path d="M35 11 C32 28 25 42 17 48" fill="none" stroke="#181214" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M86 10 C89 28 96 42 104 48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
-        <path d="M85 11 C88 28 95 42 103 48" fill="none" stroke="#181214" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Full shoulder, V-neck & armhole white+dark rib trim -->
+        <path d="M33 19 L46 14 L60 34 L74 14 L87 19" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M46 14.5 L60 32.5 L74 14.5" fill="none" stroke="#181214" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M33 19 C30 35 23 48 16 54" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M34 20 C31 35 24 48 17 54" fill="none" stroke="#181214" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M87 19 C90 35 97 48 104 54" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M86 20 C89 35 96 48 103 54" fill="none" stroke="#181214" stroke-width="1.1" stroke-linecap="round"/>
         <!-- Subtle outer outline -->
-        <path d="M34 10 L46 10 L60 28 L74 10 L86 10 C89 28 96 42 104 48 L100 124 C100 127 97 129 94 129 L26 129 C23 129 20 127 20 124 L16 48 C24 42 31 28 34 10 Z" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
-        <!-- Nike swoosh (right shoulder / viewer left) -->
-        <path d="M33 25 C31 28 32 30 35 29 L43 25.5 L35.5 27.8 C34 28.2 33.4 27.2 33 25 Z" fill="#ffffff"/>
+        <path d="M33 19 L46 14 L60 33 L74 14 L87 19 C90 35 97 48 104 54 L100 130 C100 133 97 135 94 135 L26 135 C23 135 20 133 20 130 L16 54 C23 48 30 35 33 19 Z" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.1"/>
+        <!-- Nike swoosh -->
+        <path d="M33 31 C31 34 32 36 35 35 L43 31.5 L35.5 33.8 C34 34.2 33.4 33.2 33 31 Z" fill="#ffffff"/>
         <!-- Tilted cursive "Knights" wordmark -->
-        <g transform="translate(60, 49) rotate(-9)">
+        <g transform="translate(60, 55) rotate(-9)">
           <text x="0" y="0" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="400" font-family="'Kaushan Script', 'Brush Script MT', 'Snell Roundhand', 'Apple Chancery', cursive" letter-spacing="0.3">Knights</text>
         </g>
         <!-- Center Number 3 -->
-        <text x="60" y="87" text-anchor="middle" fill="#ffffff" font-size="37" font-weight="900" font-family="Barlow Condensed, sans-serif">3</text>
+        <text x="60" y="93" text-anchor="middle" fill="#ffffff" font-size="37" font-weight="900" font-family="Barlow Condensed, sans-serif">3</text>
         <!-- SK telecom butterfly mark + text -->
-        <g transform="translate(60, 100)">
+        <g transform="translate(60, 106)">
           <path d="M0 0 C-3 -5 -8 -5 -9 -1 C-10 2 -5 4 -1 2 C-4 5 -3 7 0 5 C3 7 4 5 1 2 C5 4 10 2 9 -1 C8 -5 3 -5 0 0 Z" fill="#ffffff" opacity="0.96"/>
           <text x="0" y="13" text-anchor="middle" fill="#ffffff" font-size="8.2" font-weight="800" font-family="Pretendard, -apple-system, sans-serif" letter-spacing="0.2">SK telecom</text>
         </g>
         <!-- Bottom-right Nike jock tag -->
-        <rect x="81" y="116" width="11" height="7" rx="1" fill="#181214" stroke="rgba(255,255,255,0.55)" stroke-width="0.7"/>
+        <rect x="81" y="122" width="11" height="7" rx="1" fill="#181214" stroke="rgba(255,255,255,0.55)" stroke-width="0.7"/>
       </svg>
     </div>
     <div class="next-game-strip">
@@ -597,11 +760,21 @@
   </header>
 
   <section class="photo-intro" aria-label="최원혁 선수 사진">
-    <div class="photo-frame"><img src="images/1.jpg" alt="최원혁 선수 클로즈업"></div>
-    <div class="photo-frame"><img src="images/2.jpg" alt="최원혁 선수 세리머니"></div>
-    <div class="photo-frame"><img src="images/3.jpg" alt="최원혁 선수 레이업"></div>
-    <div class="photo-frame"><img src="images/4.jpg" alt="최원혁 선수 일상"></div>
-    <div class="photo-frame"><img src="images/5.jpg" alt="최원혁 선수 점프 슛"></div>
+    <div class="photo-frame">
+      <img src="images/1.jpg" alt="최원혁 선수 클로즈업">
+      <div class="mag-overlay">
+        <div class="mag-line"></div>
+        <div class="mag-kicker">SEOUL SK KNIGHTS · ONE CLUB MAN</div>
+        <div class="mag-num">NO. 3</div>
+        <div class="mag-title">최원혁 · LOCKDOWN DEFENDER</div>
+        <div class="mag-sub">2014~2027 · 통산 430G · 800 리바운드 달성</div>
+        <div class="mag-pill">↓ 스크롤해서 화보 보기</div>
+      </div>
+    </div>
+    <div class="photo-frame reveal"><img src="images/2.jpg" alt="최원혁 선수 세리머니"></div>
+    <div class="photo-frame reveal"><img src="images/3.jpg" alt="최원혁 선수 레이업"></div>
+    <div class="photo-frame reveal"><img src="images/4.jpg" alt="최원혁 선수 일상"></div>
+    <div class="photo-frame reveal"><img src="images/5.jpg" alt="최원혁 선수 점프 슛"></div>
   </section>
 
   <nav class="tabs" role="tablist">
@@ -627,7 +800,40 @@
   <!-- 2. 기록 -->
   <section id="tab-stats" class="panel">
     <div class="sec-head">
-      <h2 class="sec-title">26-27 시즌 평균</h2>
+      <h2 class="sec-title">최원혁 숫자 아카이브</h2>
+      <span style="font-size:12px;color:var(--ink-2);">26-27 시즌 · 통산</span>
+    </div>
+    <div class="milestone-card">
+      <div class="milestone-wm">#3</div>
+      <div class="milestone-kicker">MILESTONE · 2026.11.14</div>
+      <div class="milestone-val">800 REB</div>
+      <div class="milestone-desc">KCC전 정규리그 통산 800리바운드 달성</div>
+      <div class="milestone-sub">가드 포지션에서 몸을 아끼지 않는 허슬의 상징</div>
+    </div>
+    <div class="archive-grid">
+      <div class="archive-card">
+        <div class="archive-val">430</div>
+        <div class="archive-lbl">통산 정규리그 경기</div>
+        <div class="archive-sub">2014~현재 원클럽맨</div>
+      </div>
+      <div class="archive-card">
+        <div class="archive-val">37.5%</div>
+        <div class="archive-lbl">26-27 3점 성공률</div>
+        <div class="archive-sub">코너·45도 3점 쏠쏠</div>
+      </div>
+      <div class="archive-card">
+        <div class="archive-val">2.4</div>
+        <div class="archive-lbl">26-27 평균 리바운드</div>
+        <div class="archive-sub">15.9분 출전 기준</div>
+      </div>
+      <div class="archive-card">
+        <div class="archive-val">V2</div>
+        <div class="archive-lbl">KBL 챔프전 우승 2회</div>
+        <div class="archive-sub">17-18 · 21-22 주역</div>
+      </div>
+    </div>
+    <div class="sec-head">
+      <h3 class="sec-title" style="font-size:16px;">26-27 시즌 평균</h3>
       <span style="font-size:12px;color:var(--ink-2);">13경기 기준 (12/15까지)</span>
     </div>
     <div class="stat-grid">
@@ -889,6 +1095,17 @@
     renderMedia();
   });
   renderMedia();
+
+  // Smooth scroll reveal for photo frames
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add("visible");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".photo-frame.reveal").forEach(el => io.observe(el));
 })();
 </script>
 </body>
