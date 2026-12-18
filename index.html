@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap">
 <style>
   :root {
     --bg: #c8102e;
@@ -138,10 +139,10 @@
     color: rgba(255, 255, 255, 0.72);
   }
   .jersey-svg {
-    width: 48px;
-    height: 54px;
+    width: 58px;
+    height: 66px;
     flex-shrink: 0;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.42));
   }
   .next-game-strip {
     position: relative;
@@ -538,11 +539,51 @@
         </div>
         <div class="hero-sub">포인트 가드 · 1992.08.07 · 183cm · 2014 KBL 드래프트 2R 3순위</div>
       </div>
-      <svg class="jersey-svg" viewBox="0 0 100 112" aria-hidden="true">
-        <path d="M26 8 L38 8 C41 18 59 18 62 8 L74 8 L88 26 L78 36 L78 104 L22 104 L22 36 L12 26 Z" fill="#e31937" stroke="#ffffff" stroke-width="3"/>
-        <path d="M38 8 C41 20 59 20 62 8" fill="none" stroke="#14151a" stroke-width="3"/>
-        <text x="50" y="42" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="800" letter-spacing="1.5">KNIGHTS</text>
-        <text x="50" y="80" text-anchor="middle" fill="#ffffff" font-size="38" font-weight="900" font-family="Barlow Condensed, sans-serif">3</text>
+      <svg class="jersey-svg" viewBox="0 0 120 136" aria-hidden="true">
+        <defs>
+          <linearGradient id="skRed2627" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e81d32"/>
+            <stop offset="100%" stop-color="#c61124"/>
+          </linearGradient>
+          <clipPath id="jerseyClip2627">
+            <path d="M34 10 L46 10 L60 28 L74 10 L86 10 C89 28 96 42 104 48 L100 124 C100 127 97 129 94 129 L26 129 C23 129 20 127 20 124 L16 48 C24 42 31 28 34 10 Z"/>
+          </clipPath>
+        </defs>
+        <!-- Jersey body -->
+        <path d="M34 10 L46 10 L60 28 L74 10 L86 10 C89 28 96 42 104 48 L100 124 C100 127 97 129 94 129 L26 129 C23 129 20 127 20 124 L16 48 C24 42 31 28 34 10 Z" fill="url(#skRed2627)"/>
+        <!-- White side panels with red diagonal notches -->
+        <g clip-path="url(#jerseyClip2627)">
+          <polygon points="16,48 25,48 27,129 18,129" fill="#ffffff"/>
+          <polygon points="16,66 26,60 26,67 16,73" fill="#d91628"/>
+          <polygon points="17,88 27,82 27,89 17,95" fill="#d91628"/>
+          <polygon points="104,48 95,48 93,129 102,129" fill="#ffffff"/>
+          <polygon points="104,66 94,60 94,67 104,73" fill="#d91628"/>
+          <polygon points="103,88 93,82 93,89 103,95" fill="#d91628"/>
+        </g>
+        <!-- White & dark rib trim on V-neck and armholes -->
+        <path d="M46 10 L60 29 L74 10" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M47 10 L60 27.5 L73 10" fill="none" stroke="#181214" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M34 10 C31 28 24 42 16 48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M35 11 C32 28 25 42 17 48" fill="none" stroke="#181214" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M86 10 C89 28 96 42 104 48" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M85 11 C88 28 95 42 103 48" fill="none" stroke="#181214" stroke-width="1.2" stroke-linecap="round"/>
+        <!-- Subtle outer outline -->
+        <path d="M34 10 L46 10 L60 28 L74 10 L86 10 C89 28 96 42 104 48 L100 124 C100 127 97 129 94 129 L26 129 C23 129 20 127 20 124 L16 48 C24 42 31 28 34 10 Z" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+        <!-- Nike swoosh (right shoulder / viewer left) -->
+        <path d="M33 25 C31 28 32 30 35 29 L43 25.5 L35.5 27.8 C34 28.2 33.4 27.2 33 25 Z" fill="#ffffff"/>
+        <!-- Tilted cursive "Knights" wordmark -->
+        <g transform="translate(60, 49) rotate(-9)">
+          <text x="0" y="0" text-anchor="middle" fill="#ffffff" font-size="20" font-weight="400" font-family="'Kaushan Script', 'Brush Script MT', 'Snell Roundhand', 'Apple Chancery', cursive" letter-spacing="0.3">Knights</text>
+        </g>
+        <!-- Center Number 3 -->
+        <text x="60" y="87" text-anchor="middle" fill="#ffffff" font-size="37" font-weight="900" font-family="Barlow Condensed, sans-serif">3</text>
+        <!-- SK telecom butterfly mark + text -->
+        <g transform="translate(60, 100)">
+          <path d="M0 0 C-3 -5 -8 -5 -9 -1 C-10 2 -5 4 -1 2 C-4 5 -3 7 0 5 C3 7 4 5 1 2 C5 4 10 2 9 -1 C8 -5 3 -5 0 0 Z" fill="#ffffff" opacity="0.96"/>
+          <text x="0" y="13" text-anchor="middle" fill="#ffffff" font-size="8.2" font-weight="800" font-family="Pretendard, -apple-system, sans-serif" letter-spacing="0.2">SK telecom</text>
+        </g>
+        <!-- Bottom-right Nike jock tag -->
+        <rect x="81" y="116" width="11" height="7" rx="1" fill="#181214" stroke="rgba(255,255,255,0.55)" stroke-width="0.7"/>
       </svg>
     </div>
     <div class="next-game-strip">
