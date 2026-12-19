@@ -751,9 +751,9 @@
     </div>
     <div class="next-game-strip">
       <div>
-        <div class="next-label">NEXT GAME · 잠실 홈</div>
-        <div class="next-match" id="next-match-title">12.19(토) 14:00 vs 원주 DB</div>
-        <div class="next-meta" id="next-match-meta">잠실학생체육관 · 시즌 3위 (10승 9패)</div>
+        <div class="next-label">NEXT GAME · 고양 원정</div>
+        <div class="next-match" id="next-match-title">12.20(일) 16:30 @ 고양 소노</div>
+        <div class="next-meta" id="next-match-meta">고양소노아레나 · 단독 3위 (11승 9패)</div>
       </div>
       <div class="dday-badge" id="next-dday">D-2</div>
     </div>
@@ -862,6 +862,7 @@
             <tr><th>날짜</th><th>상대</th><th>출전</th><th>득점</th><th>리바</th><th>어시</th><th>스틸</th><th>3점</th></tr>
           </thead>
           <tbody>
+            <tr><td>12.19</td><td>vs DB</td><td colspan="6" style="text-align:center;color:var(--ink-2);">결장 (팀 85-83 연장 승)</td></tr>
             <tr><td>12.15</td><td>vs KT</td><td colspan="6" style="text-align:center;color:var(--ink-2);">결장 (팀 75-92 패)</td></tr>
             <tr><td>12.13</td><td>vs 정관장</td><td colspan="6" style="text-align:center;color:var(--ink-2);">결장 (팀 69-64 승)</td></tr>
             <tr><td>12.11</td><td>vs KCC</td><td colspan="6" style="text-align:center;color:var(--ink-2);">결장 (팀 87-81 승)</td></tr>
@@ -914,7 +915,6 @@
     new ResizeObserver(syncHeaderHeight).observe(heroEl);
   }
   const UPCOMING_GAMES = [
-    { date: "2026-12-19", label: "12.19(토)", time: "14:00", opp: "원주 DB", home: true, place: "잠실학생체육관" },
     { date: "2026-12-20", label: "12.20(일)", time: "16:30", opp: "고양 소노", home: false, place: "고양소노아레나" },
     { date: "2026-12-25", label: "12.25(금)", time: "16:30", opp: "서울 삼성", home: true, place: "잠실학생체육관" },
     { date: "2026-12-27", label: "12.27(일)", time: "14:00", opp: "울산 현대모비스", home: true, place: "잠실학생체육관" },
@@ -926,6 +926,7 @@
   ];
 
   const RECENT_RESULTS = [
+    { label: "12.19(토)", opp: "원주 DB", home: true, score: "85 : 83", win: true, note: "결장 · 연장 역전승" },
     { label: "12.15(화)", opp: "수원 KT", home: true, score: "75 : 92", win: false, note: "결장" },
     { label: "12.13(일)", opp: "안양 정관장", home: true, score: "69 : 64", win: true, note: "SK 통산 800승" },
     { label: "12.11(금)", opp: "부산 KCC", home: true, score: "87 : 81", win: true, note: "결장" },
