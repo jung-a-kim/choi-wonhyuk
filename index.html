@@ -678,6 +678,162 @@
   }
   .cta-edit { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
   .cta-domain { background: #ffffff; color: #c8102e; }
+
+  /* === Christmas Limited Edition (2026.12.24 ~ 12.31) === */
+  #xmas-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+    transition: opacity 0.35s ease;
+  }
+  #xmas-snow.off { opacity: 0; }
+  .xmas-toggle {
+    position: fixed;
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 130, 0.72);
+    background: rgba(110, 7, 24, 0.88);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(40, 0, 10, 0.38);
+  }
+  .xmas-toggle.is-off {
+    border-color: rgba(255, 255, 255, 0.32);
+    background: rgba(80, 8, 20, 0.65);
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .jersey-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .santa-hat {
+    position: absolute;
+    top: -19px;
+    left: 14px;
+    width: 44px;
+    height: 36px;
+    transform: rotate(-14deg);
+    filter: drop-shadow(0 3px 6px rgba(40, 0, 8, 0.42));
+    pointer-events: none;
+    z-index: 2;
+  }
+  .xmas-banner {
+    margin: 10px 16px 0;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(16, 72, 46, 0.92) 0%, rgba(135, 11, 32, 0.94) 55%, rgba(105, 7, 24, 0.96) 100%);
+    border: 1px solid rgba(255, 224, 130, 0.68);
+    box-shadow: 0 8px 22px rgba(40, 0, 10, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+  .xmas-banner::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: radial-gradient(circle at 15% 20%, rgba(255, 224, 130, 0.24), transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.16), transparent 36%);
+    pointer-events: none;
+  }
+  .xmas-kicker {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: #ffe082;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .xmas-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    margin-top: 2px;
+  }
+  .xmas-sub {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.86);
+    margin-top: 1px;
+  }
+  .xmas-cd {
+    flex-shrink: 0;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 224, 130, 0.55);
+    border-radius: 12px;
+    padding: 6px 10px;
+    min-width: 92px;
+  }
+  .xmas-cd-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #ffe082;
+  }
+  .xmas-cd-time {
+    font-family: 'Barlow Condensed', monospace;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    color: #fff;
+    line-height: 1.15;
+    margin-top: 1px;
+  }
+  .hero.xmas-active {
+    overflow: visible;
+    border-bottom-color: rgba(255, 224, 130, 0.72);
+  }
+  .xmas-lights {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 8px;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .xmas-bulb {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffe082;
+    box-shadow: 0 0 8px #ffe082;
+    animation: xmasTwinkle 2.2s infinite ease-in-out;
+  }
+  .xmas-bulb:nth-child(3n+2) {
+    background: #ffffff;
+    box-shadow: 0 0 7px #ffffff;
+    animation-delay: 0.7s;
+  }
+  .xmas-bulb:nth-child(3n) {
+    background: #86efac;
+    box-shadow: 0 0 7px #86efac;
+    animation-delay: 1.4s;
+  }
+  @keyframes xmasTwinkle {
+    0%, 100% { opacity: 0.45; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.18); }
+  }
+
 </style>
 </head>
 <body>
@@ -692,7 +848,7 @@
   </svg>
 </div>
 <div class="wrap">
-  <header class="hero">
+  <header class="hero xmas-active" id="site-hero">
     <div class="hero-top">
       <div>
         <span class="team-pill">서울 SK 나이츠 · ONE CLUB MAN</span>
@@ -702,6 +858,15 @@
         </div>
         <div class="hero-sub">포인트 가드 · 1992.08.07 · 183cm · 2014 KBL 드래프트 2R 3순위</div>
       </div>
+      <div class="jersey-wrap">
+      <svg class="santa-hat xmas-el" viewBox="0 0 80 64" aria-hidden="true">
+        <path d="M12 46 C18 24 38 10 60 12 C56 26 59 38 58 46 Z" fill="#d9142f" stroke="#7c0a19" stroke-width="1.5"/>
+        <path d="M58 12 C68 13 73 22 69 32 C64 25 60 22 54 21 Z" fill="#b80e25"/>
+        <circle cx="69" cy="34" r="7.5" fill="#fffdf8" stroke="rgba(160,140,120,0.35)" stroke-width="1"/>
+        <rect x="6" y="42" width="56" height="14" rx="7" fill="#fffdf8" stroke="rgba(160,140,120,0.35)" stroke-width="1"/>
+        <circle cx="24" cy="34" r="1.6" fill="#ffe082" opacity="0.9"/>
+        <circle cx="38" cy="24" r="1.2" fill="#ffffff" opacity="0.85"/>
+      </svg>
       <svg class="jersey-svg" viewBox="0 0 120 144" aria-hidden="true">
         <defs>
           <linearGradient id="skRed2627" x1="0" y1="0" x2="0" y2="1">
@@ -748,6 +913,7 @@
         <!-- Bottom-right Nike jock tag -->
         <rect x="81" y="122" width="11" height="7" rx="1" fill="#181214" stroke="rgba(255,255,255,0.55)" stroke-width="0.7"/>
       </svg>
+      </div>
     </div>
     <div class="next-game-strip">
       <div>
@@ -757,8 +923,20 @@
       </div>
       <div class="dday-badge" id="next-dday">D-5</div>
     </div>
+<div class="xmas-lights xmas-el" aria-hidden="true"><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span></div>
   </header>
 
+  <section class="xmas-banner xmas-el" id="xmas-banner" aria-label="크리스마스 S-더비 카운트다운">
+    <div style="position:relative; z-index:1;">
+      <div class="xmas-kicker">🎄 MERRY CHRISTMAS · 12.24–12.31 한정</div>
+      <div class="xmas-title">#3 최원혁과 함께하는 크리스마스</div>
+      <div class="xmas-sub">12.25(금) 16:30 잠실 S-더비 vs 서울 삼성</div>
+    </div>
+    <div class="xmas-cd" style="position:relative; z-index:1;">
+      <div class="xmas-cd-label" id="xmas-cd-label">TIP-OFF까지</div>
+      <div class="xmas-cd-time" id="xmas-cd-time">--:--:--</div>
+    </div>
+  </section>
   <section class="photo-intro" aria-label="최원혁 선수 사진">
     <div class="photo-frame">
       <img src="images/1.jpg" alt="최원혁 선수 클로즈업">
@@ -1108,6 +1286,117 @@
     });
   }, { threshold: 0.08 });
   document.querySelectorAll(".photo-frame.reveal").forEach(el => io.observe(el));
+})();
+</script>
+
+<canvas id="xmas-snow" class="xmas-el" aria-hidden="true"></canvas>
+<button type="button" id="xmas-toggle" class="xmas-toggle xmas-el" aria-pressed="true">❄️ 눈 ON</button>
+<script>
+(function() {
+  // Auto-expire after 2026-12-31 23:59:59 KST
+  var EXPIRE = new Date('2026-12-31T23:59:59+09:00').getTime();
+  var TIPOFF = new Date('2026-12-25T16:30:00+09:00').getTime();
+  if (Date.now() > EXPIRE) {
+    document.querySelectorAll('.xmas-el').forEach(function(el) { el.remove(); });
+    var hero = document.getElementById('site-hero');
+    if (hero) hero.classList.remove('xmas-active');
+    return;
+  }
+
+  // Live S-Derby countdown
+  var cdLabel = document.getElementById('xmas-cd-label');
+  var cdTime = document.getElementById('xmas-cd-time');
+  var nextDday = document.getElementById('next-dday');
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function tick() {
+    var diff = TIPOFF - Date.now();
+    if (nextDday) {
+      if (diff > 0) {
+        var today = new Date();
+        today.setHours(0,0,0,0);
+        var gd = new Date('2026-12-25T00:00:00+09:00');
+        var days = Math.round((gd - today) / 86400000);
+        nextDday.textContent = days > 0 ? ('D-' + days) : 'D-DAY';
+      } else {
+        nextDday.textContent = 'LIVE';
+      }
+    }
+    if (!cdTime) return;
+    if (diff <= 0) {
+      cdLabel.textContent = 'CHRISTMAS MATCH';
+      cdTime.textContent = 'TIP-OFF!';
+      return;
+    }
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    cdTime.textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Gentle falling snow + golden sparkles
+  var canvas = document.getElementById('xmas-snow');
+  var ctx = canvas.getContext('2d');
+  var btn = document.getElementById('xmas-toggle');
+  var running = true;
+  var flakes = [];
+  var W = 0, H = 0;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (var i = 0; i < 42; i++) {
+    var isGold = i % 5 === 0;
+    flakes.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: isGold ? (Math.random() * 2.2 + 1.4) : (Math.random() * 2.8 + 1.1),
+      sy: Math.random() * 0.9 + 0.35,
+      sx: (Math.random() - 0.5) * 0.45,
+      a: isGold ? (Math.random() * 0.5 + 0.45) : (Math.random() * 0.48 + 0.28),
+      gold: isGold,
+      tw: Math.random() * Math.PI * 2
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    if (running) {
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i];
+        f.y += f.sy;
+        f.x += f.sx + Math.sin(f.tw) * 0.22;
+        f.tw += 0.018;
+        if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
+        if (f.x > W + 10) f.x = -10;
+        if (f.x < -10) f.x = W + 10;
+        ctx.beginPath();
+        var alpha = f.gold ? f.a * (0.65 + 0.35 * Math.sin(f.tw * 2)) : f.a;
+        ctx.fillStyle = f.gold
+          ? 'rgba(255, 224, 130, ' + alpha.toFixed(2) + ')'
+          : 'rgba(255, 255, 255, ' + alpha.toFixed(2) + ')';
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+
+  if (btn) {
+    btn.addEventListener('click', function() {
+      running = !running;
+      canvas.classList.toggle('off', !running);
+      btn.classList.toggle('is-off', !running);
+      btn.setAttribute('aria-pressed', String(running));
+      btn.textContent = running ? '❄️ 눈 ON' : '❄️ 눈 OFF';
+    });
+  }
 })();
 </script>
 </body>
